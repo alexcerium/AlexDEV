@@ -63,6 +63,28 @@ function disableAnimations() {
     document.head.appendChild(style);
 }
 
+// Utility function to update meta tags
+function updateMetaTag(property, content) {
+    if (!content) return;
+    
+    // Try to find existing meta tag
+    let metaTag = document.querySelector(`meta[property="${property}"], meta[name="${property}"]`);
+    
+    if (metaTag) {
+        metaTag.setAttribute('content', content);
+    } else {
+        // Create new meta tag
+        metaTag = document.createElement('meta');
+        if (property.startsWith('og:')) {
+            metaTag.setAttribute('property', property);
+        } else {
+            metaTag.setAttribute('name', property);
+        }
+        metaTag.setAttribute('content', content);
+        document.head.appendChild(metaTag);
+    }
+}
+
 // Site Initialization
 function initializeSite() {
     // Update meta tags
@@ -71,6 +93,18 @@ function initializeSite() {
     document.getElementById('metaKeywords').setAttribute('content', window.SITE.meta.keywords);
     document.getElementById('metaAuthor').setAttribute('content', window.SITE.meta.author);
     document.getElementById('pageTitle').textContent = window.SITE.meta.title;
+    
+    // Update Open Graph meta tags
+    updateMetaTag('og:title', window.SITE.meta.ogTitle || window.SITE.meta.title);
+    updateMetaTag('og:description', window.SITE.meta.ogDescription || window.SITE.meta.description);
+    updateMetaTag('og:image', window.SITE.meta.ogImage);
+    updateMetaTag('og:url', window.SITE.meta.ogUrl);
+    
+    // Update Twitter Card meta tags
+    updateMetaTag('twitter:card', window.SITE.meta.twitterCard);
+    updateMetaTag('twitter:title', window.SITE.meta.twitterTitle || window.SITE.meta.title);
+    updateMetaTag('twitter:description', window.SITE.meta.twitterDescription || window.SITE.meta.description);
+    updateMetaTag('twitter:image', window.SITE.meta.twitterImage);
     
     // Initialize UI text
     initializeUIText();

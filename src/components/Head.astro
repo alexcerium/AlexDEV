@@ -20,6 +20,63 @@ const basePath = import.meta.env.PROD ? '/AlexDEV' : '';
     <meta name="author" content={author} id="metaAuthor">
     <title id="pageTitle">{title}</title>
     
+    <!-- SEO Meta Tags -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+    <link rel="canonical" href="https://alexcerium.github.io/AlexDEV/">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Александр Маткава - Разработка сайтов">
+    <meta property="og:locale" content="ru_RU">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:site" content="@alexcerium">
+    <meta name="twitter:creator" content="@alexcerium">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href={`${basePath}/favicon.ico`}>
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Александр Маткава",
+        "jobTitle": "Веб-разработчик",
+        "description": "Создаю современные сайты и веб-приложения для бизнеса",
+        "url": "https://alexcerium.github.io/AlexDEV",
+        "sameAs": [
+            "https://t.me/alexcerium"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+7-XXX-XXX-XXXX",
+            "contactType": "customer service",
+            "availableLanguage": "Russian"
+        },
+        "knowsAbout": [
+            "Веб-разработка",
+            "HTML5",
+            "CSS3", 
+            "JavaScript",
+            "React",
+            "Vue.js",
+            "Node.js",
+            "SEO оптимизация"
+        ],
+        "hasOccupation": {
+            "@type": "Occupation",
+            "name": "Веб-разработчик",
+            "occupationLocation": {
+                "@type": "Place",
+                "name": "Россия"
+            }
+        }
+    }
+    </script>
+    
     <!-- Import CSS files with correct base path -->
     <link rel="stylesheet" href={`${basePath}/css/tokens.css`}>
     <link rel="stylesheet" href={`${basePath}/css/base.css`}>

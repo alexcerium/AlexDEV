@@ -11,5 +11,11 @@ export default defineConfig({
     ssr: {
       noExternal: ['*']
     }
+  },
+  // SEO configuration
+  compressHTML: true,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'viewport'
   }
 });

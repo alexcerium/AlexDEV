@@ -1,5 +1,7 @@
 ---
 // Footer component
+// Get base path for assets
+const basePath = import.meta.env.PROD ? '/AlexDEV' : '';
 ---
 
 <footer class="footer">
@@ -9,8 +11,8 @@
                 <!-- Footer author will be populated by JavaScript -->
             </div>
             <div class="footer-links" id="footerLinks">
-                <a href="/privacy" class="footer-link">Политика конфиденциальности</a>
-                <a href="/terms" class="footer-link">Условия использования</a>
+                <a href={`${basePath}/privacy`} class="footer-link">Политика конфиденциальности</a>
+                <a href={`${basePath}/terms`} class="footer-link">Условия использования</a>
             </div>
         </div>
     </div>

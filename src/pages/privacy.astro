@@ -1,5 +1,7 @@
 ---
-// Astro frontmatter - empty for now
+// Astro frontmatter
+// Get base path for assets
+const basePath = import.meta.env.PROD ? '/AlexDEV' : '';
 ---
 
 <!DOCTYPE html>
@@ -11,13 +13,13 @@
     <meta name="keywords" content="политика конфиденциальности, Александр Маткава">
     <meta name="author" content="Александр Маткава">
     <title>Политика конфиденциальности - Александр Маткава</title>
-    <link rel="stylesheet" href="/css/tokens.css">
-    <link rel="stylesheet" href="/css/base.css">
-    <link rel="stylesheet" href="/css/layout.css">
-    <link rel="stylesheet" href="/css/typography.css">
-    <link rel="stylesheet" href="/css/components.css">
-    <link rel="stylesheet" href="/css/utilities.css">
-    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href={`${basePath}/css/tokens.css`}>
+    <link rel="stylesheet" href={`${basePath}/css/base.css`}>
+    <link rel="stylesheet" href={`${basePath}/css/layout.css`}>
+    <link rel="stylesheet" href={`${basePath}/css/typography.css`}>
+    <link rel="stylesheet" href={`${basePath}/css/components.css`}>
+    <link rel="stylesheet" href={`${basePath}/css/utilities.css`}>
+    <link rel="stylesheet" href={`${basePath}/css/animations.css`}>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +33,7 @@
                 <div class="nav-logo">Александр Маткава</div>
             </div>
             <ul class="nav-menu">
-                <li><a href="/" class="nav-link">Главная</a></li>
+                <li><a href={`${basePath}/`} class="nav-link">Главная</a></li>
             </ul>
             <div class="hamburger">
                 <span></span>
@@ -68,7 +70,7 @@
                         <li>Email: <a href="mailto:alexmatkava@gmail.com">alexmatkava@gmail.com</a></li>
                     </ul>
                 </div>
-                <a href="/" class="btn btn-secondary">
+                <a href={`${basePath}/`} class="btn btn-secondary">
                     <i class="fas fa-arrow-left"></i>
                     Вернуться на главную
                 </a>
