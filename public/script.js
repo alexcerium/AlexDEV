@@ -106,6 +106,13 @@ function initializeSite() {
     updateMetaTag('twitter:description', window.SITE.meta.twitterDescription || window.SITE.meta.description);
     updateMetaTag('twitter:image', window.SITE.meta.twitterImage);
     
+    // Update Geographic meta tags
+    updateMetaTag('geo.region', window.SITE.meta.geoRegion);
+    updateMetaTag('geo.placename', window.SITE.meta.geoPlacename);
+    updateMetaTag('geo.position', window.SITE.meta.geoPosition);
+    updateMetaTag('ICBM', window.SITE.meta.geoPosition);
+    updateMetaTag('DC.title', window.SITE.meta.title);
+    
     // Initialize UI text
     initializeUIText();
     
