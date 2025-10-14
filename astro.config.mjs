@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://alexcerium.github.io/AlexDEV',
-  base: process.env.NODE_ENV === 'production' ? '/AlexDEV' : '/',
+  site: 'https://zencreate.pro', // Замените на ваш домен
+  base: '/',
   outDir: './dist',
   build: {
     assets: 'assets'

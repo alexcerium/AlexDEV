@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:geo="http://www.google.com/geo/schemas/sitemap/1.0">
   <url>
-    <loc>https://alexcerium.github.io/AlexDEV/</loc>
+    <loc>https://your-domain.com/</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -10,13 +10,13 @@
     </geo:geo>
   </url>
   <url>
-    <loc>https://alexcerium.github.io/AlexDEV/privacy/</loc>
+    <loc>https://your-domain.com/privacy/</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://alexcerium.github.io/AlexDEV/terms/</loc>
+    <loc>https://your-domain.com/terms/</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>

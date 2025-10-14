@@ -2,11 +2,7 @@
 
 // Function to get the correct base path for assets
 function getBasePath() {
-    // Check if we're in production (GitHub Pages)
-    if (window.location.hostname === 'alexcerium.github.io') {
-        return '/AlexDEV';
-    }
-    // For local development
+    // For production hosting
     return '';
 }
 
@@ -23,7 +19,7 @@ window.SITE = {
         ogTitle: "Разработка сайтов в Пятигорске, Ессентуках и Москве | SMM и iOS приложения",
         ogDescription: "Создание сайтов в Пятигорске и КМВ. SMM-продвижение, разработка iOS приложений. Лендинги, корпоративные сайты. Быстрая разработка от 7 дней.",
         ogImage: `${basePath}/assets/Hero.png`,
-        ogUrl: "https://alexcerium.github.io/AlexDEV",
+        ogUrl: "https://your-domain.com",
         twitterCard: "summary_large_image",
         twitterTitle: "Разработка сайтов в Пятигорске | SMM и iOS приложения",
         twitterDescription: "Создание сайтов в Пятигорске и КМВ и Москве. SMM-продвижение, разработка iOS приложений. Быстрая разработка от 7 дней.",
