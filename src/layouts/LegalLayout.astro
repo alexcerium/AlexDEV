@@ -1,0 +1,49 @@
+---
+import Head from '../components/Head.astro';
+import Scripts from '../components/Scripts.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+<Head title={title} description={title} />
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo-container">
+                <div class="nav-logo">Александр Маткава</div>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href={`${basePath}/`} class="nav-link">Главная</a></li>
+            </ul>
+            <div class="hamburger" role="button" tabindex="0" aria-label="Меню" aria-controls="navMenu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <main><slot /></main>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-author">
+                    Designed & built by Aleksandr Matkava — with love from the Caucasian Mineral Waters
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="grain-overlay"></div>
+
+    <Scripts />
+</body>
+</html>

@@ -1,12 +1,11 @@
 ---
-// Education section component
+import { SITE } from '../data/site.js';
+import { diplomasSection } from '../data/render.js';
 ---
 
 <section id="education" class="education">
     <div class="container">
-        <h2 class="section-title" id="educationTitle"></h2>
-        <div class="diplomas-section" id="diplomasSection">
-            <!-- Education diplomas will be populated by JavaScript -->
-        </div>
+        <h2 class="section-title" id="educationTitle">{SITE.ui.educationTitle}</h2>
+        <div class="diplomas-section" id="diplomasSection" set:html={diplomasSection()} />
     </div>
 </section>

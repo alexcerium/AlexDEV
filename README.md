@@ -1,117 +1,45 @@
-# Алексей Маткава - Портфолио
+# Александр Маткава — портфолио
 
-Этот проект представляет собой персональный сайт-портфолио, построенный на Astro с модульной архитектурой компонентов.
+Static Astro portfolio. Node.js 24 is recommended; the deployed site needs no server runtime.
 
-## 🏗️ Архитектура проекта
-
-### Структура компонентов
-```
-src/
-├── components/           # Переиспользуемые компоненты
-│   ├── Head.astro      # HTML head с мета-тегами и CSS
-│   ├── Navigation.astro # Навигационная панель
-│   ├── Hero.astro      # Главная секция
-│   ├── About.astro     # О себе
-│   ├── Projects.astro  # Проекты
-│   ├── FeaturedProject.astro # Избранный проект
-│   ├── Services.astro  # Услуги
-│   ├── Process.astro   # Процесс работы
-│   ├── FAQ.astro       # Часто задаваемые вопросы
-│   ├── Education.astro # Образование
-│   ├── Contact.astro   # Контакты
-│   ├── Footer.astro    # Подвал
-│   ├── Modals.astro    # Модальные окна
-│   └── Scripts.astro   # JavaScript файлы
-└── pages/               # Страницы сайта
-    ├── index.astro      # Главная страница
-    ├── privacy.astro    # Политика конфиденциальности
-    └── terms.astro      # Условия использования
-```
-
-### Статические ресурсы
-```
-public/
-├── css/                 # CSS файлы
-├── assets/              # Изображения и другие ресурсы
-├── data.js              # Данные для сайта
-└── script.js            # JavaScript логика
-```
-
-## 🚀 Установка и запуск
-
-1. **Установите зависимости:**
-```bash
-npm install
-```
-
-2. **Запустите проект в режиме разработки:**
-```bash
+```sh
+npm ci
 npm run dev
-```
-
-3. **Соберите проект для продакшена:**
-```bash
-# Стандартная сборка Astro
+npm run check
 npm run build
-
-# Кастомная сборка с организацией файлов
-npm run build:custom
-```
-
-4. **Предварительный просмотр собранного проекта:**
-```bash
 npm run preview
 ```
 
-## 📁 Структура сборки
+The default address is `https://alexcerium.github.io/AlexDEV/`. All asset and page URLs use Astro's configured base. To build for a custom domain:
 
-### Стандартная сборка (`npm run build`)
-```
-dist/
-├── index.html           # Главная страница
-├── privacy/             # Политика конфиденциальности
-│   └── index.html
-├── terms/               # Условия использования
-│   └── index.html
-├── css/                 # CSS файлы
-├── assets/              # Изображения и ассеты
-├── data.js              # Данные
-└── script.js            # JavaScript
+```sh
+SITE_URL=https://zencreate.pro BASE_PATH=/ npm run build
 ```
 
-### Кастомная сборка (`npm run build:custom`)
+In GitHub, select **Settings → Pages → Source → GitHub Actions**. The single deployment workflow validates pull requests and deploys `main`. It reads the published origin and repository path from Pages configuration. Upload only `dist/` when using another static host.
+
+## Source
+
+- `src/data/site.js`: portfolio content.
+- `src/data/render.js`: build-time repeated markup templates; accepts only repository-owned content.
+- `src/components/`: page sections and shared metadata.
+- `src/scripts/`: navigation, animations and dialogs.
+- `src/styles/`: original ordered responsive styles, bundled by Astro.
+- `public/assets/`: images and résumé.
+- `src/pages/`: static routes, sitemap and robots file.
+
+## Validation
+
+```sh
+npx playwright install chromium firefox webkit
+npm test
 ```
-dist/
-├── html/                # Все HTML файлы в одной папке
-│   ├── index.html      # Главная страница
-│   ├── privacy.html    # Политика конфиденциальности
-│   └── terms.html      # Условия использования
-├── css/                 # CSS файлы
-├── assets/              # Изображения и ассеты
-├── data.js              # Данные
-└── script.js            # JavaScript
+
+Visual comparison requires a reference directory captured using the same browser version and fonts:
+
+```sh
+node scripts/serve-static.mjs dist 4321 /AlexDEV
+TEST_URL=http://127.0.0.1:4321/AlexDEV/ BASELINE_DIR=/path/to/baseline npm run test:visual
 ```
 
-## ✨ Преимущества новой архитектуры
-
-- **Модульность**: Каждая секция сайта - отдельный компонент
-- **Переиспользование**: Компоненты можно легко использовать на других страницах
-- **Поддержка**: Код стал более читаемым и легким для поддержки
-- **Масштабируемость**: Легко добавлять новые секции и страницы
-- **Организация**: HTML файлы собираются в отдельную папку для удобства
-
-## 🔧 Технологии
-
-- [Astro](https://astro.build/) - современный фреймворк для создания веб-сайтов
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Font Awesome для иконок
-- Google Fonts (Inter)
-
-## 📝 Примечания
-
-- Все CSS и JavaScript логика сохранена без изменений
-- Функциональность сайта осталась полностью идентичной оригиналу
-- Статические ресурсы правильно подключаются из папки `public/`
-- Компоненты используют TypeScript интерфейсы для типизации пропсов
+Generated dependencies, build output and test artifacts are ignored. The lockfile pins the toolchain. SVGO's selector dependencies are overridden to patched releases until its upstream constraints are updated.

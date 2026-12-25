@@ -1,17 +1,14 @@
 ---
-// Process section component
+import { SITE } from '../data/site.js';
+import { processSteps, processSla } from '../data/render.js';
 ---
 
 <section id="process" class="process">
     <div class="container">
-        <h2 class="section-title" id="processTitle"></h2>
+        <h2 class="section-title" id="processTitle">{SITE.process.title}</h2>
         <div class="process-content">
-            <div class="process-steps" id="processSteps">
-                <!-- Process steps will be populated by JavaScript -->
-            </div>
-            <div class="process-sla" id="processSla">
-                <!-- SLA will be populated by JavaScript -->
-            </div>
+            <div class="process-steps" id="processSteps" set:html={processSteps()} />
+            <div class="process-sla" id="processSla" set:html={processSla()} />
         </div>
     </div>
 </section>

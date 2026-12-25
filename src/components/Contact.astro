@@ -1,17 +1,16 @@
 ---
-// Contact section component
+import { SITE } from '../data/site.js';
+import { contactActions } from '../data/render.js';
 ---
 
 <section id="contact" class="contact">
     <div class="container">
-        <h2 class="section-title" id="contactTitle"></h2>
+        <h2 class="section-title" id="contactTitle">{SITE.ui.contactTitle}</h2>
         <div class="contact-content">
             <div class="contact-text">
-                <p id="contactDescription"></p>
+                <p id="contactDescription">{SITE.contact.description}</p>
             </div>
-            <div class="contact-actions" id="contactActions">
-                <!-- Contact actions will be populated by JavaScript -->
-            </div>
+            <div class="contact-actions" id="contactActions" set:html={contactActions()} />
         </div>
     </div>
 </section>

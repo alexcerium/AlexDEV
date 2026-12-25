@@ -1,21 +1,9 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://zencreate.pro', // Замените на ваш домен
-  base: '/',
-  outDir: './dist',
-  build: {
-    assets: 'assets'
-  },
-  vite: {
-    ssr: {
-      noExternal: ['*']
-    }
-  },
-  // SEO configuration
+  site: process.env.SITE_URL || 'https://alexcerium.github.io',
+  base: process.env.BASE_PATH ?? '/AlexDEV',
+  output: 'static',
+  trailingSlash: 'always',
   compressHTML: true,
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'viewport'
-  }
 });

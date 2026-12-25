@@ -1,9 +1,6 @@
 ---
-// Scripts component for all JavaScript files
-
-// Get base path for assets
-const basePath = '';
+import { serializeJSON } from "../utils/html.js";
+import { SITE } from "../data/site.js";
 ---
-
-<script src={`${basePath}/data.js`} is:inline></script>
-<script src={`${basePath}/script.js`} is:inline></script>
+<script id="project-data" type="application/json" set:html={serializeJSON(SITE.projects)} />
+<script>import "../scripts/main.js";</script>

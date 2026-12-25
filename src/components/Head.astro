@@ -1,4 +1,7 @@
 ---
+import { SITE } from '../data/site.js';
+import '../styles/index.css';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -6,10 +9,11 @@ export interface Props {
   author?: string;
 }
 
-const { title = "", description = "", keywords = "", author = "" } = Astro.props;
+const { title = SITE.meta.title, description = SITE.meta.description, keywords = SITE.meta.keywords, author = SITE.meta.author } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Get base path for assets
-const basePath = '';
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <head>
@@ -19,126 +23,45 @@ const basePath = '';
     <meta name="keywords" content={keywords} id="metaKeywords">
     <meta name="author" content={author} id="metaAuthor">
     <title id="pageTitle">{title}</title>
-    
+
     <!-- SEO Meta Tags -->
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
     <meta name="yandex-verification" content="3725dc68a1d1cac1">
-    <link rel="canonical" href="https://your-domain.com/">
-    
+    <link rel="canonical" href={canonical}>
+
     <!-- Geographic Meta Tags -->
     <meta name="geo.region" content="RU-STA">
     <meta name="geo.placename" content="Пятигорск">
     <meta name="geo.position" content="44.0486;43.0594">
     <meta name="ICBM" content="44.0486, 43.0594">
     <meta name="DC.title" content="Разработка сайтов в Пятигорске">
-    
-    <!-- Open Graph Meta Tags -->
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(SITE.meta.ogImage, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Александр Маткава - Разработка сайтов">
     <meta property="og:locale" content="ru_RU">
-    
+
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:site" content="@alexcerium">
     <meta name="twitter:creator" content="@alexcerium">
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href={`${basePath}/favicon.ico`}>
-    
+
     <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Александр Маткава",
-        "jobTitle": "Веб-разработчик, SMM-специалист",
-        "description": "Создание сайтов в Пятигорске и КМВ. SMM-продвижение, разработка iOS приложений",
-        "url": "https://your-domain.com",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Пятигорск",
-            "addressRegion": "Ставропольский край",
-            "addressCountry": "RU"
-        },
-        "sameAs": [
-            "https://t.me/alexcerium"
-        ],
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+7-XXX-XXX-XXXX",
-            "contactType": "customer service",
-            "availableLanguage": "Russian",
-            "areaServed": [
-                "Пятигорск",
-                "Кавказские Минеральные Воды",
-                "Кисловодск",
-                "Ессентуки",
-                "Железноводск"
-            ]
-        },
-        "knowsAbout": [
-            "Разработка сайтов",
-            "Создание сайтов",
-            "SMM-продвижение",
-            "iOS разработка",
-            "HTML5",
-            "CSS3", 
-            "JavaScript",
-            "WordPress",
-            "SEO оптимизация",
-            "Веб-дизайн"
-        ],
-        "hasOccupation": {
-            "@type": "Occupation",
-            "name": "Веб-разработчик",
-            "occupationLocation": {
-                "@type": "Place",
-                "name": "Пятигорск, Ставропольский край"
-            }
-        },
-        "offers": {
-            "@type": "Offer",
-            "itemOffered": [
-                {
-                    "@type": "Service",
-                    "name": "Разработка сайтов",
-                    "description": "Создание сайтов в Пятигорске и КМВ"
-                },
-                {
-                    "@type": "Service", 
-                    "name": "SMM-продвижение",
-                    "description": "SMM-продвижение в социальных сетях"
-                },
-                {
-                    "@type": "Service",
-                    "name": "Разработка iOS приложений", 
-                    "description": "Создание мобильных приложений для iOS"
-                }
-            ],
-            "areaServed": [
-                "Пятигорск",
-                "Кавказские Минеральные Воды",
-                "Кисловодск", 
-                "Ессентуки",
-                "Железноводск",
-                "Минеральные Воды"
-            ]
-        }
-    }
-    </script>
-    
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org", "@type":"Person", name:SITE.meta.author, url:new URL(import.meta.env.BASE_URL, Astro.site).href, sameAs:["https://t.me/alexcerium"]})} />
+
     <!-- Import CSS files with correct base path -->
-    <link rel="stylesheet" href={`${basePath}/css/tokens.css`}>
-    <link rel="stylesheet" href={`${basePath}/css/base.css`}>
-    <link rel="stylesheet" href={`${basePath}/css/layout.css`}>
-    <link rel="stylesheet" href={`${basePath}/css/typography.css`}>
-    <link rel="stylesheet" href={`${basePath}/css/components.css`}>
-    <link rel="stylesheet" href={`${basePath}/css/utilities.css`}>
-    <link rel="stylesheet" href={`${basePath}/css/animations.css`}>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<noscript><style>img[loading="lazy"], .process-step, .skill-badge, .skills-subsection, .featured-cta { opacity:1!important; transform:none!important; } .faq-answer { max-height:none!important; opacity:1!important; transform:none!important; }</style></noscript>
 </head>

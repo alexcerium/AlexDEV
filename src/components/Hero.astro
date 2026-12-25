@@ -1,28 +1,29 @@
 ---
-// Hero section component
+import { SITE } from '../data/site.js';
+import { heroBulletList } from '../data/render.js';
 ---
 
 <section id="home" class="hero">
     <div class="hero-background"></div>
     <div class="container">
         <div class="hero-content">
-            <h1 class="hero-title" id="heroTitle"></h1>
+            <h1 class="hero-title" id="heroTitle">{SITE.hero.title}</h1>
             <div class="hero-left">
-                <ul class="hero-bullet-list" id="heroBulletList"></ul>
+                <ul class="hero-bullet-list" id="heroBulletList" set:html={heroBulletList()} />
                 <div class="hero-buttons">
-                    <button class="btn btn-primary magnetic" onclick="scrollToProjects()">
-                        <span id="downloadResumeText"></span>
+                    <button class="btn btn-primary magnetic" data-action="scroll-projects">
+                        <span id="downloadResumeText">{SITE.ui.downloadResumeText}</span>
                         <i class="fas fa-arrow-right"></i>
                     </button>
-                    <button class="btn btn-secondary magnetic" onclick="scrollToContact()">
-                        <span id="contactMeText"></span>
+                    <button class="btn btn-secondary magnetic" data-action="scroll-contact">
+                        <span id="contactMeText">{SITE.ui.contactMeText}</span>
                         <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
             </div>
             <div class="hero-right">
                 <div class="hero-image">
-                    <img src="" alt="Hero Visual" class="hero-visual" id="heroImage" loading="lazy">
+                    <img src={SITE.hero.heroImage} alt={SITE.hero.title} class="hero-visual" id="heroImage" loading="lazy" fetchpriority="high">
                 </div>
             </div>
         </div>

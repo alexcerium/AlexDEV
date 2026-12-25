@@ -1,37 +1,34 @@
 ---
-// About section component
+import { SITE } from '../data/site.js';
+import { skillsGrid, skillsExtendedGrid } from '../data/render.js';
 ---
 
 <section id="about" class="about">
     <div class="container">
-        <h2 class="section-title" id="aboutTitle"></h2>
+        <h2 class="section-title" id="aboutTitle">{SITE.ui.aboutTitle}</h2>
         <div class="about-content">
             <div class="about-main">
                 <div class="about-portrait">
-                    <img src="" alt="" class="about-portrait-img" id="aboutPortrait" loading="lazy">
+                    <img src={SITE.about.portrait} alt={SITE.meta.author} class="about-portrait-img" id="aboutPortrait" loading="lazy">
                     <div class="about-portrait-button">
-                        <button class="btn btn-primary" onclick="downloadResume()">
-                            <span id="downloadResumeButtonText"></span>
+                        <button class="btn btn-primary" data-action="download-resume">
+                            <span id="downloadResumeButtonText">{SITE.ui.downloadResumeButtonText}</span>
                             <i class="fas fa-download"></i>
                         </button>
                     </div>
                 </div>
                 <div class="about-text">
-                    <p id="aboutDescription"></p>
+                    <p id="aboutDescription">{SITE.about.description}</p>
                 </div>
             </div>
             <div class="skills-container">
                 <div class="skills-subsection">
-                    <h3 id="skillsTitle"></h3>
-                    <div class="skills-grid" id="skillsGrid">
-                        <!-- Skills will be populated by JavaScript -->
-                    </div>
+                    <h3 id="skillsTitle">{SITE.ui.skillsTitle}</h3>
+                    <div class="skills-grid" id="skillsGrid" set:html={skillsGrid()} />
                 </div>
                 <div class="skills-subsection">
-                    <h3 id="skillsExtendedTitle"></h3>
-                    <div class="skills-grid" id="skillsExtendedGrid">
-                        <!-- Extended skills will be populated by JavaScript -->
-                    </div>
+                    <h3 id="skillsExtendedTitle">{SITE.ui.skillsExtendedTitle}</h3>
+                    <div class="skills-grid" id="skillsExtendedGrid" set:html={skillsExtendedGrid()} />
                 </div>
             </div>
         </div>

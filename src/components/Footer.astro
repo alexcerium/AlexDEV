@@ -1,22 +1,17 @@
 ---
-// Footer component
-// Get base path for assets
-const basePath = '';
+import { SITE } from '../data/site.js';
+import { withBase } from '../utils/paths.js';
 ---
 
 <footer class="footer">
     <div class="container">
         <div class="footer-content">
-            <div class="footer-author" id="footerAuthor">
-                <!-- Footer author will be populated by JavaScript -->
-            </div>
-            <!-- Local SEO Keywords (hidden) -->
-            <div style="display: none;">
-                <span>разработка сайтов Пятигорск, создание сайтов Кавказские Минеральные Воды, SMM специалист КМВ, разработка iOS приложений Пятигорск, веб-дизайн Пятигорск, создание лендингов КМВ, корпоративные сайты Пятигорск, интернет-магазины Кавказские Минеральные Воды, SEO оптимизация Пятигорск, продвижение сайтов КМВ</span>
-            </div>
+            <div class="footer-author" id="footerAuthor">{SITE.footer.author}</div>
+
+
             <div class="footer-links" id="footerLinks">
-                <a href={`${basePath}/privacy`} class="footer-link">Политика конфиденциальности</a>
-                <a href={`${basePath}/terms`} class="footer-link">Условия использования</a>
+                <a href={`${withBase('')}privacy`} class="footer-link">Политика конфиденциальности</a>
+                <a href={`${withBase('')}terms`} class="footer-link">Условия использования</a>
             </div>
         </div>
     </div>

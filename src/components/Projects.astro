@@ -1,15 +1,12 @@
 ---
-// Projects section component
+import { SITE } from '../data/site.js';
+import { projectFilters, projectsGrid } from '../data/render.js';
 ---
 
 <section id="projects" class="projects">
     <div class="container">
-        <h2 class="section-title" id="projectsTitle"></h2>
-        <div class="project-filters" id="projectFilters">
-            <!-- Project filters will be populated by JavaScript -->
-        </div>
-        <div class="projects-grid" id="projectsGrid">
-            <!-- Projects will be populated by JavaScript -->
-        </div>
+        <h2 class="section-title" id="projectsTitle">{SITE.ui.projectsTitle}</h2>
+        <div class="project-filters" id="projectFilters" set:html={projectFilters()} />
+        <div class="projects-grid" id="projectsGrid" set:html={projectsGrid()} />
     </div>
 </section>

@@ -1,19 +1,18 @@
 ---
-// Navigation component
+import { SITE } from '../data/site.js';
+import { navMenu } from '../data/render.js';
 ---
 
 <nav class="navbar">
     <div class="nav-container">
-        <div class="hamburger">
+        <div class="hamburger" role="button" tabindex="0" aria-label="Меню" aria-controls="navMenu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
         </div>
         <div class="nav-logo-container">
-            <div class="nav-logo" id="navLogo"></div>
+            <div class="nav-logo" id="navLogo">{SITE.ui.navLogo}</div>
         </div>
-        <ul class="nav-menu" id="navMenu">
-            <!-- Navigation will be populated by JavaScript -->
-        </ul>
+        <ul class="nav-menu" id="navMenu" set:html={navMenu()} />
     </div>
 </nav>
