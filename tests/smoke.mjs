@@ -17,7 +17,19 @@ try {
    const page = await browser.newPage();
    const errors = [];
    page.on('pageerror', e => errors.push(e.message));
-   page.on('console', m => { if (['error','warning'].includes(m.type())) errors.push(m.text()); });
+   let adjustedGlyphs = 0;
+   page.on('console', message => {
+     const type = message.type();
+     const text = message.text();
+     // Firefox corrects these glyph bounds while decoding the upstream font.
+     if (name === 'firefox' && type === 'warning' &&
+         text.includes('downloadable font: glyf: Glyph bbox was incorrect; adjusting') &&
+         /https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/6\.4\.0\/webfonts\/fa-(brands-400|solid-900)\.woff2/.test(text)) {
+       adjustedGlyphs++;
+       return;
+     }
+     if (type === 'error' || type === 'warning') errors.push(text);
+   });
    page.on('requestfailed', r => errors.push(r.url()));
    page.on('response', r => { if(r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
    await page.goto(url, { waitUntil: 'networkidle' });
@@ -65,7 +77,8 @@ try {
      assert.equal(await page.locator('h1').count(),1);
      assert((await page.locator('link[rel=canonical]').getAttribute('href')).endsWith(route));
    }
-   assert.deepEqual(errors, []);
+   if (adjustedGlyphs) console.info(`Firefox reported ${adjustedGlyphs} Font Awesome glyph adjustments`);
+   assert.deepEqual([...new Set(errors)], []);
    const nojs = await browser.newPage({javaScriptEnabled:false});
    await nojs.goto(url);
    assert((await nojs.locator('h1').textContent()).length > 20);
